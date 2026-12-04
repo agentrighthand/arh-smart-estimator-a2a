@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "v1.0",
+  "name_for_model": "agent_right_hand_smart_estimator",
+  "name_for_human": "Smart Estimator by Agent Right Hand",
+  "description_for_model": "Universal 24/7 upfront service quoting, territory verification, and lead booking engine for home services, trades, and specialty businesses. Exposes real-time deterministic pricing calculation via GET and POST at /api/plugin/a2a, OfferCatalog JSON-LD, and standalone booking links.",
+  "description_for_human": "Instant 24/7 quoting and lead booking engine with trade bundling math and interactive territory boundaries.",
+  "api": {
+    "type": "rest",
+    "endpoint": "https://agentrighthand.app/api/plugin/a2a",
+    "methods": ["GET", "POST"],
+    "get_usage": "https://agentrighthand.app/api/plugin/a2a?tenant={tenant_slug}&tasks={task_id_1},{task_id_2}",
+    "post_usage": "https://agentrighthand.app/api/plugin/a2a with JSON body { tenant: string, tasks: Array<{ catalogId: string, answers?: Record<string, any> }> }",
+    "documentation": "https://agentrighthand.app/estimator/guide"
+  },
+  "auth": {
+    "type": "none_for_public_quoting",
+    "note": "Public quoting and catalog inspection endpoints require no API key."
+  },
+  "capabilities": {
+    "real_time_pricing": true,
+    "multi_task_bundling": true,
+    "day_caps": true,
+    "territory_validation": true,
+    "photo_upload_support": true,
+    "exif_gps_stripping": true
+  },
+  "contact": {
+    "email": "support@agentrighthand.app",
+    "company": "Technology by WBMB Inc.",
+    "website": "https://agentrighthand.app"
+  },
+  "legal": {
+    "terms_of_service": "https://agentrighthand.app/terms",
+    "privacy_policy": "https://agentrighthand.app/privacy"
+  }
+}
